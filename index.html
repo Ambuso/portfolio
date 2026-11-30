@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dismas Mike · Data &amp; Platform Engineer</title>
+  <meta name="description" content="Dismas Mike is a data and platform engineer in Nairobi, Kenya. Airflow, Kubernetes, GitOps, PostGIS and the maps and apps built on top. Open to remote roles.">
+  <link rel="canonical" href="https://dismas-mike-portfolio.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dismas Mike · Data & Platform Engineer">
+  <meta property="og:description" content="Data platforms on Airflow and Kubernetes, shipped with GitOps, plus the maps and apps people use on top. Nairobi, UTC+3. Open to remote roles.">
+  <meta property="og:url" content="https://dismas-mike-portfolio.vercel.app/">
+  <meta property="og:image" content="https://dismas-mike-portfolio.vercel.app/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1110" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Dismas Mike","jobTitle":"Data & Platform Engineer","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"email":"mailto:dismasmik3@gmail.com","url":"https://dismas-mike-portfolio.vercel.app/","sameAs":["https://github.com/Ambuso","https://www.linkedin.com/in/dismas-mike-ba14362b1/"]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Dismas Mike, back to top"><span class="brand-mark">DM</span><span>Dismas Mike</span></a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#maps">Maps</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-small" href="/assets/Dismas_Mike_CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <canvas class="contours" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="status"><span class="pulse" aria-hidden="true"></span>Open to remote roles · Nairobi, UTC+3</p>
+        <h1>Data platforms that keep running in production.</h1>
+        <p class="lede">I'm Dismas Mike, a data engineer in Nairobi. At Fireside I built the data standard that operations, reporting and logistics all run on, plus the apps on top of it. I work in Airflow, Kubernetes, PostGIS and Next.js.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#work">See my work</a>
+          <a class="btn" href="/assets/Dismas_Mike_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+          <a class="btn btn-ghost" href="mailto:dismasmik3@gmail.com">Email me</a>
+        </div>
+      </div>
+
+      <figure class="pipeline" aria-label="Diagram of the data platform I run at Fireside Group">
+        <figcaption><span class="mono">fig. 1</span> The data standard I built at Fireside</figcaption>
+        <ol>
+          <li class="node"><span class="mono">source</span><b>ServiceNow field tickets</b></li>
+          <li class="node node-key"><span class="mono">orchestrate</span><b>Airflow 3 on Kubernetes</b><small>9 DAGs · Helm · Argo CD</small></li>
+          <li class="node node-layers"><span class="mono">model</span><b><i>Bronze</i><i>Silver</i><i>Gold</i></b><small>canonical model · immutable history</small></li>
+          <li class="node node-gate"><span class="mono">gate</span><b>Quality checks every 5 min</b><small>bad rows stop here</small></li>
+          <li class="node node-apps"><span class="mono">serve</span><b><i>Ticket Ops</i><i>Reports</i><i>FleetNow</i></b><small>operations · management · logistics</small></li>
+        </ol>
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <dl class="proof">
+        <div><dt>3 departments</dt><dd>operations, reporting and logistics run on my data model</dd></div>
+        <div><dt>221,737</dt><dd>historical source records verified and kept through the migration</dd></div>
+        <div><dt>15 min</dt><dd>for a new field ticket to reach all three apps</dd></div>
+        <div><dt>37 pages</dt><dd>of architecture and operations guide, in 23 chapters</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Fireside Group · 2026</p>
+        <h2>One data standard, three systems on top</h2>
+        <p class="section-lede">At Fireside, an ISP and fibre field-service company, I designed how ticket data is collected, checked and served. Operations, management and logistics all read from it. These are the three main things I've built there.</p>
+      </header>
+
+      <article class="case">
+        <div class="case-meta">
+          <p class="mono">01 · The foundation</p>
+          <h3 class="case-title">The Fireside data standard and platform</h3>
+          <ul class="chips" aria-label="Tools used">
+            <li>Airflow 3</li><li>Kubernetes</li><li>Helm</li><li>Argo CD</li><li>PostgreSQL</li><li>PL/pgSQL</li><li>Python</li><li>Nginx</li>
+          </ul>
+          <p class="note">The code is private. I'm happy to walk through the design in an interview.</p>
+        </div>
+        <div class="case-body">
+          <div class="case-block">
+            <h3>The problem</h3>
+            <p>Field-service tickets arrived as ServiceNow exports handled by n8n workflows. There was no shared data model with clear layers, no automated quality checks and no safe way to roll a change back.</p>
+          </div>
+          <div class="case-block">
+            <h3>What I built</h3>
+            <ul class="ticks">
+              <li>A <b>canonical Bronze → Silver → Gold model</b>: original exports archived and verified, source history that can't be overwritten, human corrections kept, and stable IDs for every app that reads it.</li>
+              <li><b>Data contracts</b> for each app that consumes the data, including a FleetNow data-flow contract that CI checks on every change.</li>
+              <li><b>Quality gates every 5 minutes</b> for freshness, publication backlog, field coverage, and an ownership rule that keeps wrong records out of reports.</li>
+              <li><b>Nine Airflow 3 DAGs on Kubernetes</b>, deployed with the official Helm chart, pinned image digests and Argo CD. Ingestion runs every 15 minutes and Gold publishes every minute.</li>
+              <li>A <b>37-page architecture and operations guide</b> covering lineage, business rules, incident diagnosis, rollback and production readiness.</li>
+            </ul>
+          </div>
+          <div class="case-block">
+            <h3>What changed</h3>
+            <p>Ticket Ops, Fireside Reports and FleetNow now read the same checked data. At cutover, every ticket created that day matched across Silver, Gold and the app, and all 221,737 historical source records were kept. The old n8n path is switched off but kept for a controlled rollback.</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="products">
+        <article class="product">
+          <div class="project-top"><span class="tag tag-live">In daily use</span><span class="mono">02 · Operations</span></div>
+          <h3>Ticket Ops</h3>
+          <p class="product-lede">The app ISP dispatchers, team leads and managers use to run field work every day, across 30+ clusters in Nairobi and the Coast.</p>
+          <figure class="screen screen-tickets" aria-label="Illustration of the Ticket Ops open-tickets screen, with sample data">
+            <div class="screen-bar"><span></span><span></span><span></span><em>ticket-ops / isp / open</em></div>
+            <div class="screen-body">
+              <p class="s-eyebrow">ISP ticket operations</p>
+              <p class="s-title">Open · INC · Maintenance</p>
+              <div class="s-tabs"><b>Open</b><i>ISP Update</i><i>Scheduled</i><i>Closed</i></div>
+              <div class="s-pools">
+                <div><small>COAST · 7</small><i>Kilifi</i><i>Mtwapa</i><i>Nyali</i><i>Ukunda</i></div>
+                <div><small>NAIROBI · 25</small><i>Juja</i><i>Kasarani</i><i>Kiambu</i><i>Ruiru</i></div>
+              </div>
+              <table class="s-table">
+                <thead><tr><th>Ticket</th><th>SLA</th><th>Cluster</th><th>State</th></tr></thead>
+                <tbody>
+                  <tr><td>WOT0000128</td><td class="s-warn">8 min</td><td>Kasarani</td><td>Assigned</td></tr>
+                  <tr><td>WOT0000131</td><td>3 h</td><td>Nyali</td><td>Accepted</td></tr>
+                  <tr><td>WOT0000140</td><td>6 h</td><td>Juja</td><td>Open</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>Illustration with sample data. The real app holds customer details.</figcaption>
+          </figure>
+          <div class="product-block">
+            <h4>What it does</h4>
+            <ul class="ticks">
+              <li>Tracks every ticket from open to closeout, with SLA deadlines.</li>
+              <li>Plans each day's dispatchers, technicians and teams.</li>
+              <li>Suggests clusters and reassigns tickets in bulk.</li>
+              <li>Closes jobs with field power readings, and exports to PDF and Excel.</li>
+            </ul>
+          </div>
+          <div class="product-block">
+            <h4>My part</h4>
+            <p>About 120 commits and 60+ merged pull requests. I built the daily planning, cluster suggestions, closeout and SLA display, plus atomic publishing of each day's plan into live assignments.</p>
+          </div>
+          <ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li></ul>
+        </article>
+        <article class="product">
+          <div class="project-top"><span class="tag tag-live">In daily use</span><span class="mono">03 · Logistics</span></div>
+          <h3>FleetNow</h3>
+          <p class="product-lede">Fireside's fleet platform: about 90 vehicles across Nairobi, Mombasa and Uganda, with live positions, trips, fuel, maintenance and ISP tickets on one map.</p>
+          <figure class="screen screen-fleet" aria-label="Illustration of the FleetNow live map, with sample data">
+            <div class="screen-bar"><span></span><span></span><span></span><em>fleetnow / live</em></div>
+            <div class="screen-body">
+              <div class="s-stats"><span><b>93</b>vehicles</span><span class="s-go"><b>8</b>moving</span><span><b>50</b>parked</span><span class="s-off"><b>35</b>offline</span></div>
+              <div class="s-map" aria-hidden="true">
+                <i class="v v1"></i><i class="v v2"></i><i class="v v3"></i><i class="v v4 v-off"></i>
+                <i class="t t1">!</i><i class="t t2">!</i>
+                <span class="c c1">7</span><span class="c c2">4</span>
+                <svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M20 100 C 60 80, 80 60, 120 58 S 170 40, 190 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+              </div>
+              <div class="s-near">
+                <p class="s-eyebrow">Nearest eligible vehicles · INC ticket</p>
+                <div class="s-row"><b>KAA 001A</b><span>FTTH team</span><em>6.4 km</em></div>
+                <div class="s-row"><b>KAA 002B</b><span>Fibre maintenance</span><em>6.7 km</em></div>
+              </div>
+            </div>
+            <figcaption>Illustration with sample data and made-up plates.</figcaption>
+          </figure>
+          <div class="product-block">
+            <h4>What it does</h4>
+            <ul class="ticks">
+              <li>Shows live GPS positions and trip history for every vehicle.</li>
+              <li>Keeps fuel and maintenance records next to the fleet.</li>
+              <li>Puts open ISP tickets on the map and finds the nearest vehicle with PostGIS.</li>
+            </ul>
+          </div>
+          <div class="product-block">
+            <h4>My part</h4>
+            <p>I built the data path that feeds ISP tickets, clusters and vehicle teams into FleetNow, with a versioned data contract checked in CI, and worked on the platform with the engineering team.</p>
+          </div>
+          <ul class="chips"><li>FastAPI</li><li>Supabase</li><li>PostGIS</li><li>React</li><li>Argo CD</li></ul>
+        </article>
+      </div>
+
+      <header class="section-head section-head-sub">
+        <p class="eyebrow">Side projects</p>
+        <h2>Things you can open and run</h2>
+        <p class="section-lede">My Fireside work is private. These are public, so you can read the code.</p>
+      </header>
+
+      <div class="projects">
+        <article class="project">
+          <div class="project-top"><span class="tag tag-live">Live</span><span class="mono">Geospatial</span></div>
+          <h3>Africa Power Atlas</h3>
+          <p>An interactive map of Africa's power infrastructure: 600+ power plants, transmission lines and substations, cleaned and joined from scattered public datasets.</p>
+          <ul class="chips"><li>Next.js</li><li>MapLibre GL</li><li>Python</li><li>GeoPandas</li></ul>
+          <div class="links"><a href="https://africapowergrid.vercel.app/" target="_blank" rel="noopener">Open the map ↗</a><a href="https://github.com/Ambuso/Africa-Power-Atlas" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="tag tag-wip">Building now</span><span class="mono">Platform</span></div>
+          <h3>East African Rift earthquake platform</h3>
+          <p>USGS earthquake feeds through Airflow 3 on Kubernetes into PostGIS Bronze, Silver and Gold layers. Deployed with Helm and Argo CD, with quality gates and a health-check CLI.</p>
+          <ul class="chips"><li>Airflow</li><li>Kubernetes</li><li>Argo CD</li><li>PostGIS</li></ul>
+          <div class="links"><a href="https://github.com/Ambuso/rift-quake-platform" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="tag">Pipeline</span><span class="mono">Batch ETL</span></div>
+          <h3>Hourly crypto price ETL</h3>
+          <p>An Airflow DAG that pulls live market prices every hour, normalises them and loads them into PostgreSQL. Runs in Docker.</p>
+          <ul class="chips"><li>Airflow</li><li>PostgreSQL</li><li>Docker</li><li>Python</li></ul>
+          <div class="links"><a href="https://github.com/Ambuso/Crypto-etl-airflow" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="tag">Pipeline</span><span class="mono">Analytics</span></div>
+          <h3>YouTube channel analytics</h3>
+          <p>A pipeline that collects channel and video statistics, processes them with Spark and serves dashboards in Grafana.</p>
+          <ul class="chips"><li>Airflow</li><li>Spark</li><li>PostgreSQL</li><li>Grafana</li></ul>
+          <div class="links"><a href="https://github.com/Ambuso/Dw-Youtube-Channel-Analysis" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="tag">Package</span><span class="mono">Python</span></div>
+          <h3>ambusoetl: weather ETL</h3>
+          <p>A small installable Python package that pulls OpenWeatherMap data and loads it into PostgreSQL.</p>
+          <ul class="chips"><li>Python</li><li>PostgreSQL</li><li>REST APIs</li></ul>
+          <div class="links"><a href="https://github.com/Ambuso/ambusoetl" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="tag">Guide</span><span class="mono">Writing</span></div>
+          <h3>Data engineering notes</h3>
+          <p>My working notes on Python, SQL, data and AI engineering, including a PostgreSQL and PostGIS setup guide with tuning and spatial indexing.</p>
+          <ul class="chips"><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li></ul>
+          <div class="links"><a href="https://github.com/Ambuso/data-engineering-notes" target="_blank" rel="noopener">Read ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="maps">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Map work</p>
+        <h2>County spatial planning</h2>
+        <p class="section-lede">Maps I produced in ArcMap for a county spatial plan at Renaissance Planning. Tap a map to open it full size.</p>
+      </header>
+      <div class="maps">
+        <a class="map" href="/assets/maps/map-1.jpg" target="_blank" rel="noopener"><img src="/assets/maps/thumb-1.jpg" alt="Map of the county's urban hierarchy, with towns ranked by size and function" loading="lazy" width="600" height="848"><span>Urban hierarchy</span></a>
+        <a class="map" href="/assets/maps/map-2.jpg" target="_blank" rel="noopener"><img src="/assets/maps/thumb-2.jpg" alt="Map of proposed water supply infrastructure across the county" loading="lazy" width="600" height="848"><span>Water proposals</span></a>
+        <a class="map" href="/assets/maps/map-3.jpg" target="_blank" rel="noopener"><img src="/assets/maps/thumb-3.jpg" alt="Map of proposed land-use zones" loading="lazy" width="600" height="848"><span>Land-use zones</span></a>
+        <a class="map" href="/assets/maps/map-4.jpg" target="_blank" rel="noopener"><img src="/assets/maps/thumb-4.jpg" alt="Map of proposed link roads" loading="lazy" width="600" height="848"><span>Link roads</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="wrap two-col">
+      <header class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I've worked</h2>
+        <p class="section-lede">From city planning, to data engineering, to running production platforms.</p>
+      </header>
+      <ol class="timeline">
+        <li>
+          <p class="mono when">Jan 2026 – Present</p>
+          <h3>Data Engineer <span>Fireside Group Ltd</span></h3>
+          <p>Built Fireside's data standard and the Airflow platform behind it. Ticket Ops, Fireside Reports and FleetNow all read from it. Worked on Ticket Ops and FleetNow, and wrote the 37-page operations guide.</p>
+        </li>
+        <li>
+          <p class="mono when">Jan 2023 – Dec 2025</p>
+          <h3>GIS Expert <span>Renaissance Planning Limited</span></h3>
+          <p>Designed and ran PostgreSQL/PostGIS geodatabases for planning teams, automated spatial workflows in Python and GeoPandas, and produced county planning maps.</p>
+        </li>
+        <li>
+          <p class="mono when">Jan 2022 – Dec 2022</p>
+          <h3>Data Engineer <span>Ngeni Labs</span></h3>
+          <p>Moved legacy ETL to ELT on dbt, Snowflake and Fivetran: 40% faster pipelines and 26% lower infrastructure cost. Built batch and streaming pipelines with Airflow, Spark, Kafka and AWS.</p>
+        </li>
+        <li>
+          <p class="mono when">Mar 2021 – Dec 2021</p>
+          <h3>Assistant Physical Planner (Intern) <span>Nairobi City County</span></h3>
+          <p>Field data collection, GIS analysis and Power BI dashboards for city planning projects.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="wrap">
+      <div class="education">
+        <p class="eyebrow">Education &amp; training</p>
+        <ul>
+          <li><b>BA, Urban &amp; Regional Planning</b> University of Nairobi, 2024</li>
+          <li><b>Software Engineering</b> Reduzer School, 2026–2027 (in progress)</li>
+          <li><b>Data Analytics, Data Science &amp; AI</b> LUX Dev Academy, 2025</li>
+          <li><b>Data Protection</b> Strathmore University, 2026</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="stack">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Stack</p>
+        <h2>Tools I work with</h2>
+      </header>
+      <div class="stack">
+        <div><h3>Orchestration &amp; data</h3><p>Airflow · dbt · Spark · Kafka · Prefect · Fivetran</p></div>
+        <div><h3>Platform</h3><p>Kubernetes · Helm · Argo CD · Docker · Nginx · GitHub Actions · Linux</p></div>
+        <div><h3>Cloud &amp; databases</h3><p>AWS (S3, Glue, Athena, Redshift) · Azure Data Factory · PostgreSQL · PostGIS · Snowflake · Supabase</p></div>
+        <div><h3>Geospatial</h3><p>QGIS · ArcGIS · GeoPandas · GDAL · MapLibre GL · Leaflet</p></div>
+        <div><h3>Languages &amp; web</h3><p>Python · SQL · R · TypeScript · Next.js · React</p></div>
+        <div><h3>Learning now</h3><p>Terraform · more of AWS networking (VPC, EC2, RDS)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Hiring for a data or platform role?</h2>
+        <p class="section-lede">I'm open to remote, contract and full-time work. UTC+3 overlaps the whole European working day and US East Coast mornings.</p>
+      </div>
+      <div class="contact-card">
+        <div class="email-row">
+          <span class="mono">Email</span>
+          <a href="mailto:dismasmik3@gmail.com" id="email">dismasmik3@gmail.com</a>
+          <button class="btn btn-small" type="button" id="copy-email">Copy</button>
+        </div>
+        <a class="contact-link" href="https://www.linkedin.com/in/dismas-mike-ba14362b1/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span>linkedin.com/in/dismas-mike ↗</a>
+        <a class="contact-link" href="https://github.com/Ambuso" target="_blank" rel="noopener"><span class="mono">GitHub</span>github.com/Ambuso ↗</a>
+        <a class="contact-link" href="/assets/Dismas_Mike_CV.pdf" target="_blank" rel="noopener"><span class="mono">CV</span>Download PDF ↓</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Dismas Mike · Nairobi, Kenya</p>
+    <p class="mono">Hand-written HTML, CSS and JS. No framework.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
