@@ -10,11 +10,11 @@ python3 -m http.server 4321
 
 Then open http://localhost:4321. Paths start with `/`, so open it through a server, not by double-clicking the file.
 
-## Deploy to Vercel
+## Deploy
 
-Push this folder to a GitHub repo and import it in Vercel. Choose **Other** as the framework, with no build command and no output directory. Then move the `dismas-mike-portfolio.vercel.app` domain over to the new project.
+The Vercel project `dismas-mike-portfolio` is connected to this repo. Every push to `main` deploys to https://dismas-mike-portfolio.vercel.app, and other branches get preview URLs. `vercel.json` tells Vercel to serve the files as they are, with no build step.
 
-Or deploy straight from this folder with the Vercel CLI:
+To deploy by hand from this folder:
 
 ```bash
 npx vercel --prod
