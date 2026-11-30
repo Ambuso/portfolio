@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Dismas Mike · Writing</title>
+    <link>https://dismas-mike-portfolio.vercel.app/writing/</link>
+    <atom:link href="https://dismas-mike-portfolio.vercel.app/writing/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Practical write-ups on data platforms, Airflow, Kubernetes and PostGIS.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0300</lastBuildDate>
+    <item>
+      <title>Loads you can re-run, and a quality gate that fails fast</title>
+      <link>https://dismas-mike-portfolio.vercel.app/writing/idempotent-loads-quality-gate</link>
+      <guid>https://dismas-mike-portfolio.vercel.app/writing/idempotent-loads-quality-gate</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 +0300</pubDate>
+      <description>Keep the raw feed, upsert only newer revisions, stop bad batches before Silver, and swap Gold in one transaction.</description>
+    </item>
+    <item>
+      <title>Airflow 3 on Kubernetes, deployed by Argo CD</title>
+      <link>https://dismas-mike-portfolio.vercel.app/writing/airflow-3-kubernetes-argo-cd</link>
+      <guid>https://dismas-mike-portfolio.vercel.app/writing/airflow-3-kubernetes-argo-cd</guid>
+      <pubDate>Mon, 30 Nov 2026 11:00:00 +0300</pubDate>
+      <description>An app of apps, the official chart with values from your repo, images pinned by digest, and what changes when Argo CD applies the chart.</description>
+    </item>
+  </channel>
+</rss>
