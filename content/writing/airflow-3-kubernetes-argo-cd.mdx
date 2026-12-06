@@ -1,0 +1,178 @@
+At work I run nine Airflow DAGs on Kubernetes, deployed through Argo CD. I can’t publish that code, so I rebuilt the same setup in a public project: a pipeline that pulls the USGS earthquake feed every 15 minutes into PostGIS, with a view of the East African Rift. This post is about how it gets onto a cluster and stays there. The pipeline itself is in [the next post](/writing/idempotent-loads-quality-gate).
+
+The goal is easy to state. Nobody runs `kubectl apply` or `helm upgrade` against the cluster. Git says what should be running, Argo CD makes the cluster match, and undoing a bad change means reverting a commit.
+
+## The shape
+
+There are two components, a PostGIS database and Airflow. Each one is an Argo CD `Application`, and one more Application points at both of them.
+
+```text
+deploy/
+  argocd/
+    root.yaml              applied once, by hand
+    apps/
+      postgis.yaml         sync wave 0: the database first
+      airflow.yaml         sync wave 1: then Airflow
+  charts/postgis/          a small chart written for this repo
+  airflow/values.yaml      values for the official Airflow chart
+```
+
+## One file applied by hand
+
+`root.yaml` is the only manifest anyone applies with kubectl, once, during bootstrap. It tells Argo CD to watch `deploy/argocd/apps/` and create whatever Applications it finds there. The pattern is called *app of apps*.
+
+```yaml
+spec:
+  source:
+    repoURL: https://github.com/Ambuso/rift-quake-platform.git
+    targetRevision: main
+    path: deploy/argocd/apps
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+```
+
+`prune` deletes resources that were removed from Git. `selfHeal` undoes manual edits: if someone scales a deployment by hand, Argo CD puts it back. That second one feels strict at first, and it’s the point. The cluster can’t drift away from what was reviewed.
+
+Adding a component later is one new file in `apps/` and a pull request.
+
+## The official chart, with values from your repo
+
+I don’t want a copy of the Airflow chart in my repo. It’s large, Apache maintains it, and a copy goes stale. But the values file has to live in my repo, where it gets reviewed. Argo CD’s multi-source Applications handle exactly this:
+
+```yaml
+spec:
+  sources:
+    - repoURL: https://airflow.apache.org
+      chart: airflow
+      targetRevision: 1.22.0
+      helm:
+        releaseName: airflow
+        valueFiles:
+          - $values/deploy/airflow/values.yaml
+    - repoURL: https://github.com/Ambuso/rift-quake-platform.git
+      targetRevision: main
+      ref: values
+```
+
+The second source has no path. It exists only so the first one can refer to it as `$values`. Upgrading Airflow becomes one pull request that changes `targetRevision` here and the image in `values.yaml`.
+
+## What changes when Argo CD applies the chart
+
+This part cost me the most time. Argo CD renders Helm charts with `helm template` and applies the result. It never runs `helm install`, so **Helm hooks don’t fire**. The Airflow chart uses hooks for two jobs: migrating the metadata database and creating the admin user. Under Argo CD they have to become plain resources:
+
+```yaml
+createUserJob:
+  useHelmHooks: false
+  applyCustomEnv: false
+migrateDatabaseJob:
+  useHelmHooks: false
+  applyCustomEnv: false
+  jobAnnotations:
+    argocd.argoproj.io/hook: Sync
+```
+
+The migration job is marked as an Argo CD Sync hook instead, so it runs on every sync. That’s safe because an Airflow migration with nothing to migrate does nothing.
+
+The second surprise was permanent drift. By default the chart generates random secrets: the Fernet key, the API secret key and the JWT secret. Every render produces new random values, so Argo CD sees a difference on every comparison and keeps “fixing” it. The fix is to create those secrets once, outside Git, and point the chart at them by name:
+
+```yaml
+fernetKeySecretName: airflow-fernet
+apiSecretKeySecretName: airflow-api-secret
+jwtSecretName: airflow-jwt
+```
+
+A bootstrap script creates them. Secrets stay out of Git, and every render is identical. The next step is External Secrets or Sealed Secrets, so the secrets become declarative too.
+
+## Sync waves, and what they don’t do
+
+The database should come up before Airflow, so each Application carries a sync-wave annotation: `"0"` for PostGIS and `"1"` for Airflow. Argo CD applies lower waves first.
+
+There’s a catch that’s easy to miss. Since Argo CD 1.8, an `Application` resource has no health check of its own. When the root app syncs its children, the wave decides the order they’re created in, but Argo CD doesn’t wait for the PostGIS app to be healthy before it creates the Airflow app.
+
+In this repo that’s fine, because Airflow already waits. The chart’s pods have an init container that holds them until the database migrations finish, and Kubernetes retries a failed migration job until Postgres answers. If you need the wave to really hold, add the health check back in `argocd-cm`:
+
+```yaml
+data:
+  resource.customizations.health.argoproj.io_Application: |
+    hs = {}
+    hs.status = "Progressing"
+    hs.message = ""
+    if obj.status ~= nil then
+      if obj.status.health ~= nil then
+        hs.status = obj.status.health.status
+        if obj.status.health.message ~= nil then
+          hs.message = obj.status.health.message
+        end
+      end
+    end
+    return hs
+```
+
+## Pin the image by digest
+
+A tag like `0.1.0` or `latest` can be pushed again and point at different bytes. Then the cluster may run code CI never tested, two pods of one deployment may run different code, and “roll back to what we had” stops meaning anything. So the Airflow image is pinned by digest:
+
+```yaml
+images:
+  airflow:
+    repository: ghcr.io/ambuso/rift-quake-airflow
+    tag: "c41c97743858"
+    digest: "sha256:316cfcf7a8f73042583984d882228a7162a9f9093dacb6cb8a99ab063c29f6f2"
+```
+
+The chart gives the digest precedence. The tag is only for humans: it’s the commit CI built from. CI builds the image on every push to `main`, runs a DAG import test inside it and prints the digest. Deploying is a pull request that moves the digest. In [the first one](https://github.com/Ambuso/rift-quake-platform/pull/1), the lines that change what runs are the tag and the digest.
+
+Rolling back is `git revert` on that commit. Argo CD syncs and the pods come back with the exact bytes they ran before.
+
+## DAGs inside the image
+
+The common way to ship DAGs is a git-sync sidecar that pulls them from a repo every minute. I bake them into the image instead, with the Python package and the SQL. One digest then identifies the whole pipeline version: the code, its dependencies and the DAG that calls them.
+
+The cost is speed. A one-line DAG change needs an image build and a values PR instead of a push. In return every deploy is one reviewed, revertible commit, and a DAG can never be newer than the code it imports. For a platform other teams depend on, I’ll take that trade.
+
+## LocalExecutor is enough
+
+The pipeline has five short tasks every 15 minutes. That doesn’t need Celery, Redis or a fleet of workers, so the scheduler runs the tasks itself:
+
+```yaml
+executor: LocalExecutor
+redis:
+  enabled: false
+triggerer:
+  enabled: false      # no deferrable operators
+config:
+  scheduler:
+    task_queued_timeout: 600
+```
+
+Fewer moving parts means fewer things to break at 3am. The DAG uses `max_active_runs=1`, so one stuck run would block every run after it. `task_queued_timeout` fails a task that has sat in the queue for 10 minutes, and the next tick starts fresh.
+
+When one scheduler isn’t enough, KubernetesExecutor is the next step. Each task gets its own pod, and the digest still pins the code.
+
+## Knowing that it works
+
+A green Argo CD screen means the manifests applied. It doesn’t mean data is flowing. So the repo has a health check, `ops/platform_check.py`, that asks the questions that matter:
+
+- Is the Airflow API up, and is the scheduler heartbeating?
+- When did the DAG last succeed?
+- How long since Gold was last published?
+- Is every event in the newest Bronze batch also in Silver?
+
+It exits with Nagios codes (0 OK, 1 warning, 2 critical, 3 unknown), so any monitoring system can run it. Every probe it prints has a section in `ops/RUNBOOK.md`, written as symptom, evidence, remedy. Whoever is on call at night doesn’t need to understand the whole system to fix the broken part.
+
+## What I’d add for a bigger team
+
+- **External Secrets** instead of the bootstrap script.
+- **Renovate or Argo CD Image Updater** to open the digest pull request automatically.
+- **An ApplicationSet** to stamp out staging and production from the same folder.
+- **KubernetesExecutor** once there are more DAGs than one scheduler can run.
+
+None of these change the core idea. Git says what runs, a person reviews each change, and undoing one is a revert.
+
+<div className="callout">
+
+The whole setup is at [github.com/Ambuso/rift-quake-platform](https://github.com/Ambuso/rift-quake-platform). `make bootstrap` brings it up on a local kind cluster.
+
+</div>
