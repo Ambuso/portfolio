@@ -29,7 +29,7 @@ export function MapKwetu() {
             />
           </picture>
           <figcaption>
-            <span className="fig-n">Fig. 4</span>Atlas Intelligence: screen a Kenyan site by its coordinates and a
+            <span className="fig-n">Fig. 5</span>Atlas Intelligence: screen a Kenyan site by its coordinates and a
             search radius.
           </figcaption>
         </figure>

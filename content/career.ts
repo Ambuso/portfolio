@@ -14,14 +14,14 @@ export const jobs: Job[] = [
     title: 'Data & Infrastructure Engineer',
     org: 'Fireside Group Ltd',
     summary:
-      'My role grew from building Fireside’s platform to running it. I now answer for everything in production: the Airflow platform, Ticket Ops, FleetNow and the servers under them. My job is to keep them secure, fast and recoverable, so the data stays right, attacks are caught early, backups are proven by restoring them, and every release ships safely.',
+      'My role grew from building Fireside’s platform to running it. I now answer for everything in production: the Airflow platform, Ticket Ops, Fireside Reports, FleetNow and the servers under them. My job is to keep them secure, fast and recoverable, so the data stays right, attacks are caught early, backups are proven by restoring them, and every release ships safely. My first week: a full security review of Ticket Ops and Fireside Reports, with every finding logged and the urgent ones fixed.',
   },
   {
     dates: 'Jan 2026 – Nov 2026',
     title: 'Data Engineer',
     org: 'Fireside Group Ltd',
     summary:
-      'Designed and built Fireside’s data standard and the Airflow platform behind it. Ticket Ops, Fireside Reports and FleetNow all read from it. Worked on Ticket Ops and FleetNow, and wrote the 37-page operations guide.',
+      'Designed and built Fireside’s data standard and the Airflow platform behind it. Ticket Ops, Fireside Reports and FleetNow all read from it. Worked on all three apps, moved Fireside Reports onto the pipeline’s Gold views, and wrote the 37-page operations guide.',
   },
   {
     dates: 'Jan 2023 – Dec 2025',
