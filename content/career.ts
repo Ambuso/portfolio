@@ -24,11 +24,17 @@ export const jobs: Job[] = [
       'Designed and built Fireside’s data standard and the Airflow platform behind it. Ticket Ops, Fireside Reports and FleetNow all read from it. Worked on all three apps, moved Fireside Reports onto the pipeline’s Gold views, and wrote the 37-page operations guide.',
   },
   {
-    dates: 'Jan 2023 – Dec 2025',
+    dates: 'Jan 2024 – Dec 2025',
     title: 'GIS Expert',
     org: 'Renaissance Planning Limited',
     summary:
       'Designed and ran PostgreSQL/PostGIS geodatabases for planning teams, automated spatial workflows in Python and GeoPandas, and produced county planning maps.',
+  },
+  {
+    dates: '2023 (2 months)',
+    title: 'Industrial Attachment',
+    org: 'Nairobi City County',
+    summary: 'Field data collection, GIS analysis and Power BI dashboards for city planning projects.',
   },
   {
     dates: 'Jan 2022 – Dec 2022',
@@ -37,20 +43,14 @@ export const jobs: Job[] = [
     summary:
       'Moved legacy ETL to ELT on dbt, Snowflake and Fivetran: 40% faster pipelines and 26% lower infrastructure cost. Built batch and streaming pipelines with Airflow, Spark, Kafka and AWS.',
   },
-  {
-    dates: 'Mar 2021 – Dec 2021',
-    title: 'Assistant Physical Planner (Intern)',
-    org: 'Nairobi City County',
-    summary: 'Field data collection, GIS analysis and Power BI dashboards for city planning projects.',
-  },
 ]
 
 export type Course = { name: string; where: string }
 
 export const education: Course[] = [
-  { name: 'BA, Urban & Regional Planning', where: 'University of Nairobi, 2024' },
+  { name: 'BA in Planning', where: 'University of Nairobi, 2024' },
   { name: 'Software Engineering', where: 'Reduzer School, 2026–2027 (in progress)' },
-  { name: 'Data Analytics, Data Science & AI', where: 'LUX Dev Academy, 2025' },
+  { name: 'Data Analytics, Data Science & AI', where: 'Lux Tech Academy, 2025' },
   { name: 'Data Protection', where: 'Strathmore University, 2026' },
 ]
 

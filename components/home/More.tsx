@@ -47,7 +47,7 @@ export function Maps() {
             <p>
               Renaissance Planning
               <br />
-              2023 – 2025
+              2024 – 2025
             </p>
           </>
         }

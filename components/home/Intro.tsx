@@ -2,7 +2,7 @@ import { Ext } from '@/components/layout'
 import { site } from '@/content/site'
 
 const facts: [string, React.ReactNode][] = [
-  ['Role', 'Solution architect: data platforms, cloud infrastructure and geospatial'],
+  ['Role', 'Data and infrastructure engineer: data platforms, cloud infrastructure and geospatial'],
   ['Now', 'Data & Infrastructure Engineer at Fireside, running the platform I designed'],
   [
     'Based',
@@ -27,8 +27,8 @@ export function Intro() {
       <div className="intro-grid">
         <div>
           <p className="lead">
-            I’m a solution architect in Nairobi. I design whole systems and then build them: the data platform, the
-            infrastructure under it, and the apps people use on top.
+            I’m a data and infrastructure engineer in Nairobi. I design whole systems and then build them: the data
+            platform, the infrastructure under it, and the apps people use on top.
           </p>
           <p className="intro-text">
             At Fireside I designed the data standard that operations, reporting and logistics all read from, moved it

@@ -3,7 +3,7 @@ import { posts } from '@/content/posts'
 import { pageMetadata } from '@/lib/metadata'
 
 const description =
-  'Practical write-ups on data platforms, Airflow, Kubernetes and PostGIS by Dismas Mike, a solution architect in Nairobi.'
+  'Practical write-ups on data platforms, Airflow, Kubernetes and PostGIS by Dismas Mike, a data and infrastructure engineer in Nairobi.'
 
 export const metadata = pageMetadata({ title: 'Writing', shareTitle: 'Writing · Dismas Mike', description, path: '/writing' })
 

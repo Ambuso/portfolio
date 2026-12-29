@@ -2,7 +2,7 @@
 
 export const site = {
   name: 'Dismas Mike',
-  title: 'Solution Architect',
+  title: 'Data & Infrastructure Engineer',
   place: 'Nairobi, Kenya',
   url: 'https://dismas-mike-portfolio.vercel.app',
   email: 'dismasmik3@gmail.com',
@@ -11,7 +11,7 @@ export const site = {
   cv: '/assets/Dismas_Mike_CV.pdf',
   ogImage: '/assets/og.png',
   description:
-    "Dismas Mike is a solution architect in Nairobi. He designed and built the data standard Fireside's operations, reporting and logistics run on, on Airflow 3, Kubernetes and Argo CD, and builds MapKwetu, an atlas of Africa's energy infrastructure. Open to remote roles.",
+    "Dismas Mike is a data and infrastructure engineer in Nairobi. He designed and built the data standard Fireside's operations, reporting and logistics run on, on Airflow 3, Kubernetes and Argo CD, and builds MapKwetu, an atlas of Africa's energy infrastructure. Open to remote roles.",
   shareDescription:
     'I design whole systems and build them: a data platform on Airflow 3, Kubernetes and Argo CD, the apps on top of it, and MapKwetu, an atlas of Africa’s energy infrastructure.',
 } as const
